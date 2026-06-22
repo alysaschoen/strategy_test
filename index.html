@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Growth Framework Analysis | Paws & Pints</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-main: #f8fafc;
+            --sidebar-bg: #1e293b;
+            --accent-sage: #84cc16;
+            --accent-slate: #475569;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .nav-link.active {
+            background-color: #334155;
+            border-left: 4px solid var(--accent-sage);
+        }
+
+        .risk-card:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Navigation Sidebar -->
+    <nav class="w-full md:w-64 bg-slate-900 text-white flex-shrink-0">
+        <div class="p-6">
+            <h1 class="text-xl font-bold tracking-tight">Strategic <span class="text-lime-400">Advisor</span></h1>
+            <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest">Growth Framework Review</p>
+        </div>
+        <div class="mt-4 flex flex-row md:flex-col overflow-x-auto scroll-hide">
+            <button onclick="showSection('summary')" class="nav-link w-full text-left px-6 py-4 text-sm font-medium hover:bg-slate-800 active transition-all">Executive Summary</button>
+            <button onclick="showSection('platform')" class="nav-link w-full text-left px-6 py-4 text-sm font-medium hover:bg-slate-800 transition-all">Platform Logic</button>
+            <button onclick="showSection('markets')" class="nav-link w-full text-left px-6 py-4 text-sm font-medium hover:bg-slate-800 transition-all">Market Strategy</button>
+            <button onclick="showSection('conversion')" class="nav-link w-full text-left px-6 py-4 text-sm font-medium hover:bg-slate-800 transition-all">Operational Viability</button>
+            <button onclick="showSection('financials')" class="nav-link w-full text-left px-6 py-4 text-sm font-medium hover:bg-slate-800 transition-all">Growth Scenarios</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow p-6 md:p-12 overflow-y-auto max-h-screen">
+        
+        <!-- SECTION: EXECUTIVE SUMMARY -->
+        <section id="summary" class="content-section">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 italic">Building Our Future: Strategic Review</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 mb-8">
+                    <p class="text-lg text-slate-600 leading-relaxed mb-6">
+                        This analysis provides an objective assessment of the "Building Our Future with Paws & Pints" growth framework. As a neutral advisor, the goal is to validate the aspirational vision against standard hospitality benchmarks and operational realities.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-4 bg-slate-50 rounded-lg border-l-4 border-lime-500">
+                            <h4 class="font-bold text-slate-800">Vision Score</h4>
+                            <p class="text-sm text-slate-600">High. The platform model addresses a fragmented market with high-trust potential.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border-l-4 border-blue-500">
+                            <h4 class="font-bold text-slate-800">Economic Logic</h4>
+                            <p class="text-sm text-slate-600">Strong. Transitioning from transactional to recurring revenue models is the primary value driver.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border-l-4 border-amber-500">
+                            <h4 class="font-bold text-slate-800">Operational Risk</h4>
+                            <p class="text-sm text-slate-600">Moderate/High. Scaling three distinct formats simultaneously requires significant SOP maturity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PLATFORM LOGIC -->
+        <section id="platform" class="content-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">1. Strategic Logic of the 'Platform' Model</h2>
+                <p class="text-slate-600 mb-8 italic">
+                    The proposal shifts Paws & Pints from a "single-concept" hospitality business to a three-format ecosystem. This section analyzes the synergy between high-capital flagships and low-capital recurring service engines.
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold mb-4 text-slate-700">Ecosystem Synergy Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="ecosystemChart"></canvas>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-4 text-center">Interactive: Compare Format Roles (Scale: 1-10)</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="p-5 bg-white rounded-xl shadow-sm border border-slate-200">
+                            <h4 class="font-bold text-lime-600">Strengths: The "Flywheel"</h4>
+                            <ul class="mt-2 text-sm text-slate-600 space-y-2">
+                                <li>• <strong>Brand Halo:</strong> Paws & Pints Flagships drive high-trust customer acquisition.</li>
+                                <li>• <strong>LTV Optimization:</strong> Mo'Tail converts one-time visitors into recurring service subscribers.</li>
+                                <li>• <strong>Density:</strong> Tailgate creates low-barrier entry points in urban/neighborhood nodes.</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 bg-white rounded-xl shadow-sm border border-slate-200">
+                            <h4 class="font-bold text-red-600">Operational Risks</h4>
+                            <ul class="mt-2 text-sm text-slate-600 space-y-2">
+                                <li>• <strong>Supply Chain Variance:</strong> Managing F&B (Flagship) vs. Medical/Grooming (Mo'Tail) inventory.</li>
+                                <li>• <strong>Brand Dilution:</strong> Ensuring a "Tailgate" visitor feels the same "Premium" trust as a Flagship guest.</li>
+                                <li>• <strong>Staff Specialization:</strong> Different talent profiles for social hospitality vs. high-compliance animal care.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: MARKET STRATEGY -->
+        <section id="markets" class="content-section hidden">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">2. Market Expansion & Growth Phasing</h2>
+                <p class="text-slate-600 mb-8 italic">
+                    The 'Magnificent Seven' strategy targets high-affluence, travel-heavy regions. This section evaluates the feasibility of the phased approach from Corporate-led to Franchise-heavy expansion.
+                </p>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-8">
+                    <h3 class="text-lg font-bold mb-6 text-slate-700">Market Potential vs. Operational Complexity</h3>
+                    <div class="chart-container" style="max-height: 300px;">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-slate-100 rounded-xl">
+                        <h4 class="font-bold text-slate-800 mb-3">Expansion Feasibility Assessment</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            The "Hub and Spoke" model (Flagship hub + Mo'Tail/Tailgate spokes) is a standard benchmark for high-growth hospitality. However, moving from corporate to franchise/conversion scaling creates a <strong>"Consistency Gap."</strong>
+                        </p>
+                        <div class="mt-4 p-3 bg-white rounded border border-slate-200">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Critical Bottleneck</span>
+                            <p class="text-sm font-semibold">Training & Quality Assurance at Scale</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-lg border border-slate-200">
+                            <div class="w-8 h-8 bg-lime-100 text-lime-700 rounded-full flex items-center justify-center flex-shrink-0 font-bold">1</div>
+                            <div>
+                                <h5 class="font-bold text-sm">Phase 1: Proof of Repeatability</h5>
+                                <p class="text-xs text-slate-500 italic">Target: OKC & SW Florida. Priority: Unit economics validation.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-lg border border-slate-200">
+                            <div class="w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center flex-shrink-0 font-bold">2</div>
+                            <div>
+                                <h5 class="font-bold text-sm">Phase 2: Regional Density</h5>
+                                <p class="text-xs text-slate-500 italic">Target: Dallas & Phoenix. Priority: Supply chain and talent pooling.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-lg border border-slate-200">
+                            <div class="w-8 h-8 bg-slate-100 text-slate-700 rounded-full flex items-center justify-center flex-shrink-0 font-bold">3</div>
+                            <div>
+                                <h5 class="font-bold text-sm">Phase 3: National Platform</h5>
+                                <p class="text-xs text-slate-500 italic">Target: Charlotte & Nashville. Priority: Global sponsorship and exit readiness.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: OPERATIONAL VIABILITY (CONVERSION) -->
+        <section id="conversion" class="content-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">3. Operational Viability: The Conversion Strategy</h2>
+                <p class="text-slate-600 mb-8 italic">
+                    Utilizing 'adaptive reuse' can accelerate growth, but "distressed assets" often harbor hidden costs. This breakdown explores the CapEx realities of high-compliance pet hospitality.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <div class="risk-card p-6 bg-white rounded-xl shadow-sm border border-slate-200">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-bold text-amber-600">Hidden CapEx Reality</h4>
+                            <span class="px-2 py-1 bg-amber-100 text-amber-700 text-[10px] font-bold rounded">HIGH IMPACT</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Existing HVAC systems in standard hospitality assets are rarely sufficient for "animal load."</p>
+                        <div class="text-xs bg-slate-50 p-3 rounded">
+                            <strong>Advisor Note:</strong> Conversion estimates often miss UV filtration and specialized humidity control required to prevent pathogen spread (e.g., Kennel Cough).
+                        </div>
+                    </div>
+                    <div class="risk-card p-6 bg-white rounded-xl shadow-sm border border-slate-200">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-bold text-blue-600">Acoustic & Zoning</h4>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 text-[10px] font-bold rounded">MEDIUM IMPACT</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Adaptive reuse in urban settings often triggers noise complaints and "Use Permit" challenges.</p>
+                        <div class="text-xs bg-slate-50 p-3 rounded">
+                            <strong>Advisor Note:</strong> Retrofitting sound dampening in a "neighborhood Tailgate" can increase shell costs by 15-20%.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-6">Strategic Advisor Conclusion: The Stress Tests</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="text-lime-400 font-bold text-lg">01</div>
+                            <p class="text-slate-300"><span class="text-white font-bold">The Unit Economic Threshold:</span> Can a Mo'Tail conversion achieve 25%+ EBITDA margins if CapEx retrofitting exceeds ground-up costs by 10%? Leadership must define the "Walk Away" point for distressed assets.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-lime-400 font-bold text-lg">02</div>
+                            <p class="text-slate-300"><span class="text-white font-bold">The Talent Pipeline:</span> How does the organization recruit 150+ "Premium Hospitality" managers across the Magnificent Seven markets without cannibalizing existing talent? The "Platform" requires a dedicated internal training university.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-lime-400 font-bold text-lg">03</div>
+                            <p class="text-slate-300"><span class="text-white font-bold">The Format Prioritization:</span> If capital markets tighten, which format is the "Primary Engine"? Is it the high-margin Mo'Tail service or the high-acquisition Paws & Pints Flagship? Focus must be clear.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: FINANCIALS -->
+        <section id="financials" class="content-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">4. 10-Year Growth Scenarios</h2>
+                <p class="text-slate-600 mb-8 italic">
+                    Comparing the Conservative, Base, and Category Leadership scenarios. Toggle to visualize the potential enterprise value and systemwide sales.
+                </p>
+
+                <div class="flex gap-2 mb-8 justify-center">
+                    <button onclick="updateFinancials('conservative')" class="scenario-btn px-4 py-2 bg-slate-200 text-slate-700 rounded-full text-xs font-bold hover:bg-slate-300">Conservative</button>
+                    <button onclick="updateFinancials('base')" class="scenario-btn px-4 py-2 bg-slate-800 text-white rounded-full text-xs font-bold">Base Case</button>
+                    <button onclick="updateFinancials('swing')" class="scenario-btn px-4 py-2 bg-slate-200 text-slate-700 rounded-full text-xs font-bold hover:bg-slate-300">Swing for Fences</button>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-8">
+                    <h3 id="scenarioTitle" class="text-lg font-bold mb-6 text-slate-700 text-center uppercase tracking-wider">Base Case Scenario</h3>
+                    <div class="chart-container">
+                        <canvas id="financialChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="financialDetails" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // State Management
+        let currentSection = 'summary';
+        let ecosystemChart, marketChart, financialChart;
+
+        const financialData = {
+            conservative: {
+                title: "Conservative Scenario",
+                sales: [10, 30, 80, 150, 230],
+                ebitda: [1, 5, 12, 25, 35],
+                labels: ['Year 2', 'Year 4', 'Year 6', 'Year 8', 'Year 10'],
+                details: ["8 Flagships", "20 Tailgates", "40 Mo'Tails", "Est Value: $250M - $500M"]
+            },
+            base: {
+                title: "Base Case Scenario",
+                sales: [15, 60, 180, 350, 600],
+                ebitda: [2, 12, 35, 75, 120],
+                labels: ['Year 2', 'Year 4', 'Year 6', 'Year 8', 'Year 10'],
+                details: ["15 Flagships", "50 Tailgates", "100 Mo'Tails", "Est Value: $900M - $1.8B"]
+            },
+            swing: {
+                title: "Category Leadership Scenario",
+                sales: [20, 100, 350, 700, 1100],
+                ebitda: [3, 20, 70, 150, 225],
+                labels: ['Year 2', 'Year 4', 'Year 6', 'Year 8', 'Year 10'],
+                details: ["20+ Flagships", "80+ Tailgates", "150+ Mo'Tails", "Est Value: $2B - $4B"]
+            }
+        };
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase().includes(sectionId.substring(0,3))) btn.classList.add('active');
+            });
+
+            if(sectionId === 'platform') initEcosystemChart();
+            if(sectionId === 'markets') initMarketChart();
+            if(sectionId === 'financials') updateFinancials('base');
+        }
+
+        function initEcosystemChart() {
+            if(ecosystemChart) ecosystemChart.destroy();
+            const ctx = document.getElementById('ecosystemChart').getContext('2d');
+            ecosystemChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Capital Intensity', 'Recurring Revenue', 'Community Build', 'Market Density', 'Operational Complexity'],
+                    datasets: [
+                        {
+                            label: 'Paws & Pints (Flagship)',
+                            data: [10, 4, 10, 3, 9],
+                            backgroundColor: 'rgba(132, 204, 22, 0.2)',
+                            borderColor: '#84cc16',
+                            borderWidth: 2
+                        },
+                        {
+                            label: "Mo'Tail & Spaw",
+                            data: [5, 10, 5, 8, 7],
+                            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                            borderColor: '#3b82f6',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Tailgate (Social)',
+                            data: [4, 6, 8, 10, 5],
+                            backgroundColor: 'rgba(71, 85, 105, 0.2)',
+                            borderColor: '#475569',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 10,
+                            ticks: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initMarketChart() {
+            if(marketChart) marketChart.destroy();
+            const ctx = document.getElementById('marketChart').getContext('2d');
+            marketChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['SW Florida', 'Minneapolis', 'Dallas/FTW', 'Phoenix', 'Nashville'],
+                    datasets: [
+                        {
+                            label: 'Affluence Index',
+                            data: [9.5, 8.2, 8.8, 8.0, 8.5],
+                            backgroundColor: '#84cc16'
+                        },
+                        {
+                            label: 'Travel Demand (Boarding)',
+                            data: [9.8, 7.0, 7.5, 8.5, 8.0],
+                            backgroundColor: '#3b82f6'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: {
+                        y: { beginAtZero: true, max: 10 }
+                    }
+                }
+            });
+        }
+
+        function updateFinancials(type) {
+            const data = financialData[type];
+            document.getElementById('scenarioTitle').innerText = data.title;
+            
+            const detailContainer = document.getElementById('financialDetails');
+            detailContainer.innerHTML = '';
+            data.details.forEach(detail => {
+                const div = document.createElement('div');
+                div.className = "p-4 bg-slate-50 border border-slate-200 rounded text-sm font-medium text-slate-700 text-center";
+                div.innerText = detail;
+                detailContainer.appendChild(div);
+            });
+
+            // Handle Scenario Buttons
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white');
+                btn.classList.add('bg-slate-200', 'text-slate-700');
+                if(btn.innerText.toLowerCase().includes(type.substring(0,3))) {
+                    btn.classList.remove('bg-slate-200', 'text-slate-700');
+                    btn.classList.add('bg-slate-800', 'text-white');
+                }
+            });
+
+            if(financialChart) financialChart.destroy();
+            const ctx = document.getElementById('financialChart').getContext('2d');
+            financialChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [
+                        {
+                            label: 'Systemwide Sales ($M)',
+                            data: data.sales,
+                            borderColor: '#1e293b',
+                            backgroundColor: 'rgba(30, 41, 59, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'EBITDA ($M)',
+                            data: data.ebitda,
+                            borderColor: '#84cc16',
+                            backgroundColor: 'rgba(132, 204, 22, 0.2)',
+                            fill: true,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { tooltip: { mode: 'index' } }
+                }
+            });
+        }
+
+        // Initialize first section
+        window.onload = () => showSection('summary');
+    </script>
+</body>
+</html>
